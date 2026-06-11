@@ -20,12 +20,12 @@ Développé de zéro avec des technologies web standards (sans framework lourd),
   - Fonctionnalité de réponse rapide via mailto.
 
 ## 🔗 Accès
-[Visiter le portfolio en ligne](https://VOTRE_PSEUDO.github.io/VOTRE_REPO/)
+[Visiter le portfolio en ligne](https://Alex-Yanne-Kafando.github.io/portfolio-Alex-Yanne-Reginald-KAFANDO/)
 
 *(Note : Remplacez l'URL ci-dessus par le lien réel de votre GitHub Pages une fois déployé).*
 
 ## ⚙️ Installation
-Pour installer ou cloner ce projet en local, veuillez consulter le [Guide de configuration (SETUP.md)](SETUP.md).
+Pour installer ou cloner ce projet en local, veuillez consulter le [Guide de configuration (SETUP.md)](docs/SETUP.md).
 
 ## 📝 Licence
 Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
