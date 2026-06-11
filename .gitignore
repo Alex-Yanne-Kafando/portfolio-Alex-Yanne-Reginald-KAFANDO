@@ -1,0 +1,18 @@
+# Fichiers de configuration et secrets
+.env
+*.local
+*.pem
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Dépendances (si tu utilises npm/node plus tard)
+node_modules/
+
+# Logs et temporaires
+*.log
+npm-debug.log*
+yarn-debug.log*
+dist/
+build/

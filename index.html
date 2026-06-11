@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Alex Kafando — Étudiant M2 Systèmes Embarqués & IoT · Disponible pour stage 5–6 mois"/>
+  <title>Alex Kafando · Embedded Systems & IoT</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  
+  <link rel="stylesheet" href="css/style.css"/>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div id="cRing"></div>
+<div id="cDot"></div>
+
+<div id="mOverlay" onclick="closeMob()"></div>
+<nav id="mobileMenu">
+  <a class="mnav-link" href="#about"      data-i18n="n_about">À propos</a>
+  <a class="mnav-link" href="#skills"     data-i18n="n_skills">Compétences</a>
+  <a class="mnav-link" href="#projects"   data-i18n="n_proj">Projets</a>
+  <a class="mnav-link" href="#experience" data-i18n="n_exp">Expériences</a>
+  <a class="mnav-link" href="#contact"    data-i18n="n_contact">Contact</a>
+</nav>
+
+<header id="nav">
+  <a href="#hero" class="nav-logo">AK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about"      class="nav-link" data-i18n="n_about">À propos</a></li>
+    <li><a href="#skills"     class="nav-link" data-i18n="n_skills">Compétences</a></li>
+    <li><a href="#projects"   class="nav-link" data-i18n="n_proj">Projets</a></li>
+    <li><a href="#experience" class="nav-link" data-i18n="n_exp">Expériences</a></li>
+    <li><a href="#contact"    class="nav-link" data-i18n="n_contact">Contact</a></li>
+  </ul>
+  <div class="nav-acts">
+    <button class="btn-lang" id="btnLang" onclick="toggleLang()">EN</button>
+    <button class="btn-theme" id="btnTheme" onclick="toggleTheme()" title="Changer de thème" aria-label="Changer de thème">
+      <i class="fas fa-moon" style="pointer-events:none"></i>
+    </button>
+    <button class="btn-hamburger" onclick="openMob()"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid-pat"></div>
+    <div class="hero-glow1" id="hg1"></div>
+    <div class="hero-glow2"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="avail-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="available">Disponible pour un stage · 5–6 mois</span>
+        </div>
+
+        <h1 class="hero-name">
+          Alex Yanne<br>Reginald <span class="acc">KAFANDO</span>
+        </h1>
+
+        <div class="hero-role-line mono">
+          <span class="role-arrow">&gt;&nbsp;</span>
+          <span id="typedRole"></span>
+          <span class="blink blink-acc">|</span>
+        </div>
+
+        <div class="hero-desc-line">
+          <span style="color:var(--t2)" data-i18n="je_suis">Je suis un</span>&nbsp;
+          <span id="typedDesc"></span>
+          <span class="blink blink-grn">_</span>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#about" class="btn btn-primary">
+            <i class="fas fa-arrow-down"></i>
+            <span data-i18n="cta1">En savoir plus sur moi</span>
+          </a>
+          <a href="#projects" class="btn btn-outline">
+            <i class="fas fa-code"></i>
+            <span data-i18n="cta2">Mes projets</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-visual" id="pxLayer">
+          <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <defs>
+              <pattern id="gdots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+                <circle cx="0"  cy="0"  r=".9" class="cv-dot-grid"/>
+                <circle cx="28" cy="0"  r=".9" class="cv-dot-grid"/>
+                <circle cx="0"  cy="28" r=".9" class="cv-dot-grid"/>
+                <circle cx="28" cy="28" r=".9" class="cv-dot-grid"/>
+              </pattern>
+              <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect x="8" y="8" width="464" height="464" rx="18" class="cv-card"/>
+            <rect x="8" y="8" width="464" height="464" rx="18" fill="url(#gdots)"/>
+            <rect x="170" y="170" width="140" height="140" rx="10" class="cv-chip"/>
+            <rect x="190" y="190" width="100" height="100" rx="5" fill="none" stroke="var(--bdr2)" stroke-width="1"/>
+            <rect x="210" y="210" width="60" height="60" rx="4" class="cv-inner"/>
+            <text x="240" y="245" text-anchor="middle" class="cv-txt" font-size="11" font-weight="700" fill="var(--acc)">AK</text>
+            <text x="240" y="260" text-anchor="middle" class="cv-txt" font-size="7" fill="var(--t3)">STM32N6</text>
+            <line x1="90" y1="198" x2="170" y2="198" class="cv-pin-acc"/>
+            <line x1="90" y1="220" x2="170" y2="220" class="cv-pin-muted"/>
+            <line x1="90" y1="242" x2="170" y2="242" class="cv-pin-grn"/>
+            <line x1="90" y1="264" x2="170" y2="264" class="cv-pin-muted"/>
+            <line x1="90" y1="286" x2="170" y2="286" class="cv-pin-acc"/>
+            <rect x="74" y="193" width="16" height="10" rx="2" class="cv-pad-acc"/>
+            <rect x="74" y="215" width="16" height="10" rx="2" class="cv-pad-muted"/>
+            <rect x="74" y="237" width="16" height="10" rx="2" class="cv-pad-grn"/>
+            <rect x="74" y="259" width="16" height="10" rx="2" class="cv-pad-muted"/>
+            <rect x="74" y="281" width="16" height="10" rx="2" class="cv-pad-acc"/>
+            <line x1="310" y1="198" x2="392" y2="198" class="cv-pin-muted"/>
+            <line x1="310" y1="220" x2="392" y2="220" class="cv-pin-acc"/>
+            <line x1="310" y1="242" x2="392" y2="242" class="cv-pin-grn"/>
+            <line x1="310" y1="264" x2="392" y2="264" class="cv-pin-muted"/>
+            <line x1="310" y1="286" x2="392" y2="286" class="cv-pin-acc"/>
+            <rect x="392" y="193" width="16" height="10" rx="2" class="cv-pad-muted"/>
+            <rect x="392" y="215" width="16" height="10" rx="2" class="cv-pad-acc"/>
+            <rect x="392" y="237" width="16" height="10" rx="2" class="cv-pad-grn"/>
+            <rect x="392" y="259" width="16" height="10" rx="2" class="cv-pad-muted"/>
+            <rect x="392" y="281" width="16" height="10" rx="2" class="cv-pad-acc"/>
+            <line x1="198" y1="90" x2="198" y2="170" class="cv-pin-muted"/>
+            <line x1="220" y1="90" x2="220" y2="170" class="cv-pin-acc"/>
+            <line x1="242" y1="90" x2="242" y2="170" class="cv-pin-grn"/>
+            <line x1="264" y1="90" x2="264" y2="170" class="cv-pin-muted"/>
+            <line x1="286" y1="90" x2="286" y2="170" class="cv-pin-acc"/>
+            <rect x="193" y="74" width="10" height="16" rx="2" class="cv-pad-muted"/>
+            <rect x="215" y="74" width="10" height="16" rx="2" class="cv-pad-acc"/>
+            <rect x="237" y="74" width="10" height="16" rx="2" class="cv-pad-grn"/>
+            <rect x="259" y="74" width="10" height="16" rx="2" class="cv-pad-muted"/>
+            <rect x="281" y="74" width="10" height="16" rx="2" class="cv-pad-acc"/>
+            <line x1="198" y1="310" x2="198" y2="392" class="cv-pin-acc"/>
+            <line x1="220" y1="310" x2="220" y2="392" class="cv-pin-muted"/>
+            <line x1="242" y1="310" x2="242" y2="392" class="cv-pin-grn"/>
+            <line x1="264" y1="310" x2="264" y2="392" class="cv-pin-muted"/>
+            <line x1="286" y1="310" x2="286" y2="392" class="cv-pin-acc"/>
+            <rect x="193" y="392" width="10" height="16" rx="2" class="cv-pad-acc"/>
+            <rect x="215" y="392" width="10" height="16" rx="2" class="cv-pad-muted"/>
+            <rect x="237" y="392" width="10" height="16" rx="2" class="cv-pad-grn"/>
+            <rect x="259" y="392" width="10" height="16" rx="2" class="cv-pad-muted"/>
+            <rect x="281" y="392" width="10" height="16" rx="2" class="cv-pad-acc"/>
+            <path d="M90 242 L50 242 L50 120 L145 120" class="cv-trace-acc"/>
+            <path d="M392 220 L440 220 L440 340 L410 392" class="cv-trace"/>
+            <path d="M242 90 L242 46 L385 46" class="cv-trace-acc"/>
+            <path d="M198 392 L198 440 L90 440 L90 370" class="cv-trace"/>
+            <rect x="28" y="28" width="55" height="34" rx="4" class="cv-ico"/>
+            <text x="55" y="50" text-anchor="middle" class="cv-txt" font-size="8" fill="var(--t3)">U1-MCU</text>
+            <rect x="380" y="36" width="28" height="11" rx="3" class="cv-ico"/>
+            <rect x="380" y="54" width="28" height="11" rx="3" class="cv-ico"/>
+            <rect x="380" y="72" width="28" height="11" rx="3" class="cv-ico"/>
+            <circle cx="56" cy="408" r="18" class="cv-ico"/>
+            <circle cx="56" cy="408" r="9"  fill="none" stroke="var(--bdr2)" stroke-width="1"/>
+            <circle cx="96" cy="422" r="13" class="cv-ico"/>
+            <rect x="374" y="388" width="62" height="42" rx="4" class="cv-ico"/>
+            <line x1="390" y1="396" x2="390" y2="421" stroke="var(--t3)" stroke-width="1"/>
+            <line x1="405" y1="396" x2="405" y2="421" stroke="var(--t3)" stroke-width="1"/>
+            <line x1="420" y1="396" x2="420" y2="421" stroke="var(--t3)" stroke-width="1"/>
+            <circle cx="434" cy="46" r="7" class="cv-led-grn" filter="url(#glow)" style="animation:ledGrn 1.6s ease-in-out infinite"/>
+            <circle cx="452" cy="46" r="7" class="cv-led-acc" filter="url(#glow)" style="animation:ledAcc 2.1s ease-in-out infinite .3s"/>
+            <circle cx="434" cy="66" r="7" class="cv-led-amb" filter="url(#glow)" style="animation:ledAmb 2.5s ease-in-out infinite .7s"/>
+            <circle r="3.5" fill="var(--acc)" filter="url(#glow)" opacity=".9"><animateMotion dur="1.9s" repeatCount="indefinite" path="M90,198 L170,198"/></circle>
+            <circle r="3" fill="var(--grn)" filter="url(#glow)" opacity=".9"><animateMotion dur="2.3s" repeatCount="indefinite" begin=".4s" path="M310,242 L392,242"/></circle>
+            <circle r="3" fill="var(--acc)" filter="url(#glow)" opacity=".85"><animateMotion dur="2s" repeatCount="indefinite" begin=".8s" path="M220,170 L220,90"/></circle>
+            <circle r="3" fill="var(--grn)" filter="url(#glow)" opacity=".85"><animateMotion dur="2s" repeatCount="indefinite" begin="1.2s" path="M242,392 L242,310"/></circle>
+            <circle r="2.5" fill="var(--acc)" opacity=".7"><animateMotion dur="2.6s" repeatCount="indefinite" begin=".6s" path="M392,220 L310,220"/></circle>
+            <circle r="2.5" fill="var(--grn)" opacity=".7"><animateMotion dur="2.1s" repeatCount="indefinite" begin="1.5s" path="M170,286 L90,286"/></circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <i class="fas fa-chevron-down"></i>
+    <span class="mono">scroll</span>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap rvl">
+        <div class="about-img-box">
+          <img src="assets/photo.jpg" alt="Alex Kafando">
+        </div>
+        <div class="about-badge">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <span class="about-badge-t"><strong>Nice, France</strong>Université Côte d'Azur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text rvr">
+        <p class="sec-label" data-i18n="ab_lbl">à propos</p>
+        <h2 class="sec-title" data-i18n="ab_title">Qui suis-je ?</h2>
+        <p data-i18n="ab_p1"></p>
+        <p data-i18n="ab_p2"></p>
+        <p data-i18n="ab_p3"></p>
+        <div class="tags-row">
+          <span class="tag">Edge AI</span><span class="tag">IoT</span>
+          <span class="tag">Systèmes Temps Réel</span><span class="tag">Computer Vision</span>
+          <span class="tag">Guitare 🎸</span><span class="tag">AR/VR</span>
+          <span class="tag">Blockchain</span><span class="tag">Football ⚽</span>
+        </div>
+        <a href="#contact" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i>
+          <span data-i18n="ab_cta">Me contacter</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card sc-green rv" data-d="1">
+        <div class="stat-ico">💼</div>
+        <div class="stat-info">
+          <div class="stat-top" data-i18n="st1_top">Expérience</div>
+          <div class="stat-n" data-target="3">0</div>
+          <div class="stat-l" data-i18n="st1">Stages professionnels</div>
+        </div>
+      </div>
+
+      <div class="stat-card sc-blue rv" data-d="2">
+        <div class="stat-ico">💻</div>
+        <div class="stat-info">
+          <div class="stat-top" data-i18n="st2_top">Réalisations</div>
+          <div class="stat-n" data-target="6">0</div>
+          <div class="stat-l" data-i18n="st2">Projets techniques</div>
+        </div>
+      </div>
+
+      <div class="stat-card sc-pink rv" data-d="3">
+        <div class="stat-ico">📡</div>
+        <div class="stat-info">
+          <div class="stat-top" data-i18n="st3_top">Expertise</div>
+          <div class="stat-n" data-target="5" data-suf="+">0</div>
+          <div class="stat-l" data-i18n="st3">Protocoles IoT maîtrisés</div>
+        </div>
+      </div>
+
+      <div class="stat-card sc-yellow rv" data-d="4">
+        <div class="stat-ico">🏆</div>
+        <div class="stat-info">
+          <div class="stat-top" data-i18n="st4_top">Distinction</div>
+          <div class="stat-n">#1</div>
+          <div class="stat-l" data-i18n="st4">Prix Innovation SYSDEF 2023</div>
+        </div>
+      </div>
+    </div>
+
+<section id="skills" class="section">
+  <div class="wrap">
+    <p class="sec-label" data-i18n="sk_lbl">compétences</p>
+    <h2 class="sec-title" data-i18n="sk_title">Mon domaine d'expertise</h2>
+    <p class="sec-sub" style="margin-bottom:0" data-i18n="sk_sub">Du firmware bas niveau à l'intelligence artificielle embarquée, en passant par les protocoles sans fil.</p>
+
+    <div class="skills-grid">
+      <div class="skill-cat rv" data-d="1">
+        <div class="skill-cat-hd">
+          <div class="skill-ico"><i class="fas fa-microchip"></i></div>
+          <span class="skill-cat-name" data-i18n="sk_c1">Systèmes Embarqués & OS</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag">C / C++</span><span class="stag">Zephyr RTOS</span><span class="stag">FreeRTOS</span>
+          <span class="stag">STM32</span><span class="stag">ESP32</span><span class="stag">VHDL</span>
+          <span class="stag">Linux Embarqué</span><span class="stag">NVIDIA Jetson</span>
+          <span class="stag">Raspberry Pi 5</span><span class="stag">Assembleur ARM</span>
+        </div>
+      </div>
+
+      <div class="skill-cat rv" data-d="2">
+        <div class="skill-cat-hd">
+          <div class="skill-ico"><i class="fas fa-brain"></i></div>
+          <span class="skill-cat-name" data-i18n="sk_c2">Intelligence Artificielle & Data</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag">Python</span><span class="stag">YOLOv8</span><span class="stag">TinyML</span>
+          <span class="stag">TensorFlow</span><span class="stag">PyTorch</span><span class="stag">Keras</span>
+          <span class="stag">Scikit-learn</span><span class="stag">Edge AI / NPU</span>
+          <span class="stag">NumPy</span><span class="stag">Computer Vision</span>
+        </div>
+      </div>
+
+      <div class="skill-cat rv" data-d="3">
+        <div class="skill-cat-hd">
+          <div class="skill-ico"><i class="fas fa-wifi"></i></div>
+          <span class="skill-cat-name" data-i18n="sk_c3">IoT, RF & Protocoles</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag">LoRa / LoRaWAN</span><span class="stag">BLE</span><span class="stag">MQTT</span>
+          <span class="stag">WiFi</span><span class="stag">RFID / GPS</span>
+          <span class="stag">UART / SPI / I²C</span><span class="stag">TCP/IP</span>
+          <span class="stag">RF & Antennes</span><span class="stag">Modulations</span>
+        </div>
+      </div>
+
+      <div class="skill-cat rv" data-d="4">
+        <div class="skill-cat-hd">
+          <div class="skill-ico"><i class="fas fa-tools"></i></div>
+          <span class="skill-cat-name" data-i18n="sk_c4">Outils & Développement</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag">Git</span><span class="stag">Docker</span><span class="stag">Node-RED</span>
+          <span class="stag">STM32CubeIDE</span><span class="stag">Linux</span>
+          <span class="stag">Matlab</span><span class="stag">Proteus</span>
+          <span class="stag">Cadence</span><span class="stag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="proj-header">
+      <div>
+        <p class="sec-label" data-i18n="pj_lbl">projets</p>
+        <h2 class="sec-title" data-i18n="pj_title">Ce que j'ai construit</h2>
+      </div>
+      <p class="sec-sub" style="text-align:right;max-width:340px" data-i18n="pj_sub">Des projets réels, pas des exercices de cours.</p>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <div class="wrap">
+    <p class="sec-label" data-i18n="ex_lbl">expériences</p>
+    <h2 class="sec-title" data-i18n="ex_title">Mon parcours</h2>
+
+    <a href="docs/CV Stagiaire Alex.pdf" target="_blank" class="btn-cv rv">
+      <span data-i18n="dl_cv">Télécharger CV</span>
+    </a>
+
+    <div class="exp-grid">
+      <div>
+        <p class="sec-label" style="margin-top:1.5rem" data-i18n="ex2_lbl">stages professionnels</p>
+        <div class="timeline" id="tlExp"></div>
+      </div>
+      <div>
+        <p class="sec-label" style="margin-top:1.5rem" data-i18n="edu_lbl">formation</p>
+        <div class="timeline" id="tlEdu"></div>
+
+        <p class="sec-label" style="margin-top:2.5rem" data-i18n="cert_lbl">certifications & distinctions</p>
+        <div class="certs-grid">
+          <div class="cert-card rv" data-d="1">
+            <div class="cert-ico gold"><i class="fas fa-trophy"></i></div>
+            <div><div class="cert-title" data-i18n="cert1">1er Prix Innovation</div><div class="cert-org">SYSDEF 2023 · Burkina Faso</div></div>
+          </div>
+          <div class="cert-card rv" data-d="2">
+            <div class="cert-ico blue"><i class="fas fa-graduation-cap"></i></div>
+            <div><div class="cert-title">CS50P Harvard</div><div class="cert-org">HarvardX · En cours</div></div>
+          </div>
+          <div class="cert-card rv" data-d="3">
+            <div class="cert-ico blue"><i class="fas fa-language"></i></div>
+            <div><div class="cert-title">Anglais B2</div><div class="cert-org">EF SET Certificate</div></div>
+          </div>
+          <div class="cert-card rv" data-d="4">
+            <div class="cert-ico blue"><i class="fab fa-js"></i></div>
+            <div><div class="cert-title">JavaScript</div><div class="cert-org">W3Cx JS.0x</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="contact-header">
+      <p class="sec-label" data-i18n="ct_lbl">contact</p>
+      <h2 class="sec-title" data-i18n="ct_title">Travaillons ensemble</h2>
+      <p class="sec-sub" data-i18n="ct_sub">Un projet, une opportunité de stage, ou juste envie d'échanger ? Je réponds toujours.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="rvl">
+        <p style="font-size:1.02rem;color:var(--t2);line-height:1.8;margin-bottom:1.8rem" data-i18n="ct_intro">
+          Disponible immédiatement pour un stage 5–6 mois.<br>Basé à Nice, mobile en France et à l'international.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:kafandoalexy@gmail.com" class="clink">
+            <div class="clink-ico"><i class="fas fa-envelope"></i></div>
+            <div><span class="clink-label">Email</span><span class="clink-val">kafandoalexy@gmail.com</span></div>
+          </a>
+          <a href="tel:+33749096437" class="clink">
+            <div class="clink-ico"><i class="fas fa-phone"></i></div>
+            <div><span class="clink-label">Téléphone</span><span class="clink-val">+33 7 49 09 64 37</span></div>
+          </a>
+          <a href="https://www.linkedin.com/in/alexkafando/" target="_blank" rel="noopener" class="clink">
+            <div class="clink-ico"><i class="fab fa-linkedin-in"></i></div>
+            <div><span class="clink-label">LinkedIn</span><span class="clink-val">Alex Kafando</span></div>
+          </a>
+          <a href="https://github.com/Alex-Yanne-Kafando" target="_blank" rel="noopener" class="clink">
+            <div class="clink-ico"><i class="fab fa-github"></i></div>
+            <div><span class="clink-label">GitHub</span><span class="clink-val">Alex-Yanne-Kafando</span></div>
+          </a>
+          <div class="clink">
+            <div class="clink-ico"><i class="fas fa-map-marker-alt"></i></div>
+            <div><span class="clink-label" data-i18n="ct_loc">Localisation</span><span class="clink-val">25 Rue Robert Latouche, 06200 Nice</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rvr">
+        <div class="contact-form-box">
+          <div class="form-ok" id="formOk">
+            <i class="fas fa-check-circle" style="color:var(--grn)"></i>
+            <p data-i18n="form_ok">Message envoyé ! Je vous réponds bientôt.</p>
+          </div>
+          <form id="cForm" onsubmit="sendMsg(event)">
+            <div class="form-row">
+              <div class="fg"><label class="fl" data-i18n="f_prenom">Prénom</label><input type="text" id="f_fn" class="fi" required placeholder="Jean"/></div>
+              <div class="fg"><label class="fl" data-i18n="f_nom">Nom</label><input type="text" id="f_ln" class="fi" required placeholder="Dupont"/></div>
+            </div>
+            <div class="fg"><label class="fl">Email</label><input type="email" id="f_em" class="fi" required placeholder="jean@exemple.com"/></div>
+            <div class="fg"><label class="fl" data-i18n="f_obj">Objet</label><input type="text" id="f_sb" class="fi" placeholder="Stage · Mission · Collaboration..."/></div>
+            <div class="fg"><label class="fl" data-i18n="f_msg">Message</label><textarea id="f_tx" class="ft" required placeholder="Bonjour Alex..."></textarea></div>
+            <div class="form-err" id="formErr">Une erreur est survenue. Vérifiez votre configuration Supabase.</div>
+            <button type="submit" class="form-btn" id="fBtn">
+              <i class="fas fa-paper-plane"></i>
+              <span data-i18n="f_send">Envoyer le message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <p class="foot-copy" data-i18n="foot"></p>
+      <div class="foot-socials">
+        <a href="mailto:kafandoalexy@gmail.com" class="foot-soc" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/alexkafando/" target="_blank" rel="noopener" class="foot-soc" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/Alex-Yanne-Kafando" target="_blank" rel="noopener" class="foot-soc" title="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

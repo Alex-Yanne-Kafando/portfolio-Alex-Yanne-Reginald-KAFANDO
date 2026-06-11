@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin · Messages | Alex Kafando</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="../css/admin-style.css"/>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">AK<span>.</span> Admin</div>
+    <p class="login-sub">Espace de gestion des messages</p>
+    <div class="l-fg">
+      <label class="l-lbl">Email</label>
+      <input type="email" class="l-inp" id="email" placeholder="ton-email@exemple.com"/>
+    </div>
+    <div class="l-fg">
+      <label class="l-lbl">Mot de passe</label>
+      <input type="password" class="l-inp" id="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="l-btn" onclick="doLogin()">
+      <i class="fas fa-sign-in-alt"></i> Se connecter
+    </button>
+    <div class="l-err" id="lErr" style="display:none;">Mot de passe ou email incorrect</div>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <aside class="sidebar">
+    <div class="sb-logo">AK<span>.</span> Admin</div>
+
+    <a href="../index.html" class="sb-link" style="text-decoration: none; margin-bottom: 1rem;">
+      <i class="fas fa-globe"></i> Voir le site
+    </a>
+
+    <span class="sb-section">Messages</span>
+    <button class="sb-link active" id="sbAll" onclick="setFilter('all')"><i class="fas fa-inbox"></i>Tous <span class="sb-badge" id="sbBadge" style="display:none">0</span></button>
+    <button class="sb-link" id="sbUnread" onclick="setFilter('unread')"><i class="fas fa-circle" style="color:var(--acc)"></i>Non lus</button>
+    <button class="sb-link" id="sbReplied" onclick="setFilter('replied')"><i class="fas fa-reply" style="color:var(--grn)"></i>Répondus</button>
+    <button class="sb-link" id="sbPending" onclick="setFilter('pending')"><i class="fas fa-clock" style="color:var(--amb)"></i>En attente</button>
+    <button class="sb-link" id="sbTrash" onclick="setFilter('trash')"><i class="fas fa-trash-alt" style="color:var(--red)"></i>Corbeille</button>
+
+    <span class="sb-section">Actions</span>
+    <button class="sb-link" onclick="loadMessages()"><i class="fas fa-sync-alt"></i>Actualiser</button>
+    <button class="sb-link" onclick="markAllRead()"><i class="fas fa-check-double"></i>Tout marquer lu</button>
+
+    <div class="sb-bottom">
+      <div class="sb-user">
+        <strong>Alex Kafando</strong>
+        kafandoalexy@gmail.com
+      </div>
+      <button class="sb-link" onclick="toggleAdminTheme()"><i class="fas fa-moon" id="thIcon"></i>Thème</button>
+      <button class="sb-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i>Déconnexion</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2 class="topbar-title">Messages reçus</h2>
+        <p style="font-size:.82rem;color:var(--t3);margin-top:.2rem" id="lastRefresh">—</p>
+      </div>
+      <div class="topbar-acts">
+        <button class="tb-btn" onclick="loadMessages()"><i class="fas fa-sync-alt"></i>Actualiser</button>
+        <button class="tb-btn danger" onclick="confirmDeleteAll()"><i class="fas fa-trash"></i>Vider</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="s-card"><div class="s-num" id="st_total">—</div><div class="s-lbl">Total messages</div></div>
+      <div class="s-card"><div class="s-num" id="st_unread" style="color:var(--acc)">—</div><div class="s-lbl">Non lus</div></div>
+      <div class="s-card"><div class="s-num" id="st_replied" style="color:var(--grn)">—</div><div class="s-lbl">Répondus</div></div>
+      <div class="s-card"><div class="s-num" id="st_pending" style="color:var(--amb)">—</div><div class="s-lbl">En attente</div></div>
+    </div>
+
+    <div class="filters">
+      <button class="f-btn on" id="fb_all" onclick="setFilter('all')">Tous</button>
+      <button class="f-btn" id="fb_unread" onclick="setFilter('unread')">Non lus</button>
+      <button class="f-btn" id="fb_pending" onclick="setFilter('pending')">En attente</button>
+      <button class="f-btn" id="fb_replied" onclick="setFilter('replied')">Répondus</button>
+      <button class="f-btn" id="fb_trash" onclick="setFilter('trash')">Corbeille</button>
+      <input class="f-search" id="fSearch" placeholder="🔍 Rechercher..." oninput="renderList()"/>
+    </div>
+
+    <div class="msg-list" id="msgList">
+      <div class="loading"><div class="spinner"></div><br>Chargement...</div>
+    </div>
+  </main>
+</div>
+
+<div id="confirmModal">
+  <div class="confirm-box">
+    <h3>Supprimer ce message ?</h3>
+    <p>Cette action est irréversible.</p>
+    <div class="confirm-acts">
+      <button class="conf-btn conf-yes" id="confYes">Supprimer</button>
+      <button class="conf-btn conf-no" onclick="closeConfirm()">Annuler</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="../js/admin-script.js"></script>
+<script>
+  // Initialisation et Sécurité au démarrage
+  document.addEventListener('DOMContentLoaded', async () => {
+    const { data: { session } } = await sb.auth.getSession();
+    
+    if (session) {
+      // Connecté : on cache le login, on montre l'app
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      applyAdminTheme();
+      loadMessages();
+    } else {
+      // Non connecté : on montre le login
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('app').style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
